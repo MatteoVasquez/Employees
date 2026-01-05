@@ -43,27 +43,27 @@
                 backgroundDesign="Solid"
             >
                 <ObjectHeader
-                    icon="{= ${Hola>Type} === '0' ? 'sap-icon://person-placeholder' : ${Hola>Type} === '1' ? 'sap-icon://employee' : 'sap-icon://opportunities' }"
+                    icon="{= ${modeloOdata>Type} === '0' ? 'sap-icon://person-placeholder' : ${modeloOdata>Type} === '1' ? 'sap-icon://employee' : 'sap-icon://opportunities' }"
                     responsive="true"
-                    title="{Hola>LastName}, {Hola>FirstName}"
-                    intro="{Hola>Dni}"
+                    title="{modeloOdata>LastName}, {modeloOdata>FirstName}"
+                    intro="{modeloOdata>Dni}"
                     class="sapUiResponsivePadding--header"
                 >
                     <ObjectAttribute
                         title="Fecha de incorporación"
                         text="{
-        path: 'Hola>CreationDate',
+        path: 'modeloOdata>CreationDate',
         formatter: '.formatDate'
     }"
                         active="true"
                     />
                     <ObjectAttribute
                         title="Tipo "
-                        text="{= ${Hola>Type} === '0' ? 'Interno' : ${Hola>Type} === '1' ? 'Autonomo' : 'Gerente' }"
+                        text="{= ${modeloOdata>Type} === '0' ? 'Interno' : ${modeloOdata>Type} === '1' ? 'Autonomo' : 'Gerente' }"
                     />
                     <ObjectAttribute
                         title="Comentario "
-                        text="{Hola>Comments}"
+                        text="{modeloOdata>Comments}"
                     />
                 </ObjectHeader>
 
@@ -81,7 +81,7 @@
                         >
                             <upload:UploadSet
                                 id="UploadSetDetail"
-                                items="{Hola>UserToAttachment}"
+                                items="{modeloOdata>UserToAttachment}"
                                 uploadUrl="/sap/opu/odata/sap/ZEMPLOYEES_SRV/Attachments"
                                 beforeUploadStarts="onBeforeUploadStarts"
                                 uploadCompleted="onUploadCompleted"
@@ -103,9 +103,9 @@
                                         openPressed="onOpenPressed"
                                         visibleEdit="false"
                                         enabledRemove="true"
-                                        fileName="{Hola>DocName}"
-                                        mediaType="{Hola>MimeType}"
-                                        url="{path:'Hola>AttId', formatter:'.getDownloadUrl'}"
+                                        fileName="{modeloOdata>DocName}"
+                                        mediaType="{modeloOdata>MimeType}"
+                                        url="{path:'modeloOdata>AttId', formatter:'.getDownloadUrl'}"
                                     />
                                 </upload:items>
                             </upload:UploadSet>
@@ -126,16 +126,16 @@
                                 enableDoubleSided="true"
                                 id="idTimeline"
                                 
-                                content="{Hola>UserToSalary}"
+                                content="{modeloOdata>UserToSalary}"
                                 showHeaderBar="false"
                                 noDataText="{i18n>NoSalaryText}"
                             >
                                 <!-- messaggio dal resource bundle -->
 
                                 <S:TimelineItem
-                                    dateTime="{Hola>CreationDate}"
-                                    userName="{Hola>Amount}"
-                                    text="{Hola>Comments}"
+                                    dateTime="{modeloOdata>CreationDate}"
+                                    userName="{modeloOdata>Amount}"
+                                    text="{modeloOdata>Comments}"
                                 />
                             </S:Timeline>
 </VBox>
@@ -182,7 +182,7 @@
 
                 <Table
                     id="table"
-                    items="{Hola>/Users}"
+                    items="{modeloOdata>/Users}"
                 >
                     <columns>
                         <Column
@@ -199,8 +199,8 @@
                         >
                             <cells>
                                 <ObjectIdentifier
-                                    title="{Hola>LastName}, {Hola>FirstName}"
-                                    text="{Hola>Dni}"
+                                    title="{modeloOdata>LastName}, {modeloOdata>FirstName}"
+                                    text="{modeloOdata>Dni}"
                                     class="sapUiTinyMargin"
                                 />
                             </cells>

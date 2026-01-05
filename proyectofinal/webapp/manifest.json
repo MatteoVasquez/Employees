@@ -67,7 +67,7 @@
         "type": "sap.ui.model.json.JSONModel",
         "uri": "model/Types.json"
       },
-      "Hola": {
+      "modeloOdata": {
         "dataSource": "mainService",
         "preload": true,
         "settings": {}
@@ -96,11 +96,9 @@
         {
           "name": "RouteView1",
           "pattern": ":?query:",
-          "target": [
-            "TargetView1"
-          ]
+          "target": ["TargetView1"]
         },
-         {
+        {
           "name": "RouteNewEmployee",
           "pattern": "RouteNewEmployee",
           "target": ["TargetNewEmployee"]
@@ -109,7 +107,7 @@
           "name": "RouteShowEmployee",
           "pattern": "RouteShowEmployee",
           "target": ["TargetShowEmployee"]
-        }  
+        }
       ],
       "targets": {
         "TargetView1": {
@@ -129,8 +127,7 @@
           "clearControlAggregation": true,
           "viewId": "ShowEmployee",
           "viewName": "ShowEmployee"
-        } 
-        
+        }
       }
     },
     "rootView": {
@@ -139,7 +136,5 @@
       "id": "App",
       "async": true
     }
-        
-
   }
 }
