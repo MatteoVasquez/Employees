@@ -1,0 +1,213 @@
+<mvc:View
+    controllerName="proyectofinal.controller.ShowEmployee"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:S="sap.suite.ui.commons"
+    xmlns:layout="sap.ui.layout"
+    xmlns:upload="sap.m.upload"
+    height="100%"
+>
+    <SplitContainer
+        id="SplitContDemo"
+        initialDetail="detail"
+        initialMaster="master"
+    >
+        <!-- DETAIL PAGES -->
+        <detailPages>
+            <!-- PAGE 1 -->
+            <Page
+                id="detail"
+                showHeader="false"
+                backgroundDesign="Solid"
+                showNavButton="{= !${device>/system/desktop} }"
+                navButtonPress=".onPressDetailBack"
+            >
+                <FlexBox
+                    height="100%"
+                    alignItems="Center"
+                    justifyContent="Center"
+                >
+                    <Label
+                        text="{i18n>employeeSelect}"
+                        class="sapUiTinyMarginEnd"
+                    />
+                </FlexBox>
+            </Page>
+
+            <!-- PAGE 2 -->
+
+            <Page
+                id="detailDetail"
+                title="{i18n>titlePage2}"
+                titleAlignment="Center"
+                backgroundDesign="Solid"
+            >
+                <ObjectHeader
+                    icon="{= ${Hola>Type} === '0' ? 'sap-icon://person-placeholder' : ${Hola>Type} === '1' ? 'sap-icon://employee' : 'sap-icon://opportunities' }"
+                    responsive="true"
+                    title="{Hola>LastName}, {Hola>FirstName}"
+                    intro="{Hola>Dni}"
+                    class="sapUiResponsivePadding--header"
+                >
+                    <ObjectAttribute
+                        title="Fecha de incorporación"
+                        text="{
+        path: 'Hola>CreationDate',
+        formatter: '.formatDate'
+    }"
+                        active="true"
+                    />
+                    <ObjectAttribute
+                        title="Tipo "
+                        text="{= ${Hola>Type} === '0' ? 'Interno' : ${Hola>Type} === '1' ? 'Autonomo' : 'Gerente' }"
+                    />
+                    <ObjectAttribute
+                        title="Comentario "
+                        text="{Hola>Comments}"
+                    />
+                </ObjectHeader>
+
+                <IconTabBar
+                    id="idIconTabBarMulti"
+                    class="sapUiResponsiveContentPadding"
+                >
+                    <!--uploadUrl="/sap/opu/odata/sap/ZEMPLOYEES_SRV/Attachments"-->
+                    <items>
+                        <IconTabFilter
+                            
+                            icon="sap-icon://attachment"
+                            key="info"
+                            text="{i18n>ficheros}"
+                        >
+                            <upload:UploadSet
+                                id="UploadSetDetail"
+                                items="{Hola>UserToAttachment}"
+                                uploadUrl="/sap/opu/odata/sap/ZEMPLOYEES_SRV/Attachments"
+                                beforeUploadStarts="onBeforeUploadStarts"
+                                uploadCompleted="onUploadCompleted"
+                                instantUpload="true"
+                                multiple="true"
+                                uploadEnabled="true"
+                                afterItemRemoved="onRemoveUpload"
+                                selectionChanged="onSelectionChanged"
+                            >
+                            <upload:illustratedMessage>
+                                    <IllustratedMessage
+                                        title="{i18n>uploadSetEmptyTitle}"
+                                        description="{i18n>uploadSetEmptyText}"
+                                        
+                                    />
+                                </upload:illustratedMessage>
+                                <upload:items>
+                                    <upload:UploadSetItem
+                                        openPressed="onOpenPressed"
+                                        visibleEdit="false"
+                                        enabledRemove="true"
+                                        fileName="{Hola>DocName}"
+                                        mediaType="{Hola>MimeType}"
+                                        url="{path:'Hola>AttId', formatter:'.getDownloadUrl'}"
+                                    />
+                                </upload:items>
+                            </upload:UploadSet>
+                        </IconTabFilter>
+                        <IconTabFilter
+                            icon="sap-icon://money-bills"
+                            key="attachments"
+                            text="{i18n>historial}"
+                            
+                        >
+
+                        <VBox class="timelineContainer" width="100%">
+                            <S:Timeline
+                                sortOldestFirst="true"
+                                groupBy="CreationDate"
+                                groupByType="Year"
+                                enableScroll="true"
+                                enableDoubleSided="true"
+                                id="idTimeline"
+                                
+                                content="{Hola>UserToSalary}"
+                                showHeaderBar="false"
+                                noDataText="{i18n>NoSalaryText}"
+                            >
+                                <!-- messaggio dal resource bundle -->
+
+                                <S:TimelineItem
+                                    dateTime="{Hola>CreationDate}"
+                                    userName="{Hola>Amount}"
+                                    text="{Hola>Comments}"
+                                />
+                            </S:Timeline>
+</VBox>
+
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+                <footer>
+                    <Bar>
+                        <contentRight>
+                            <Button
+                                text="{i18n>darDeBaja}"
+                                press="onDarDeBaja"
+                            />
+                            <Button
+                                text="{i18n>ascender}"
+                                press="onAscender"
+                            />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </detailPages>
+
+        <!-- MASTER PAGES -->
+        <masterPages>
+            <Page
+                id="master"
+                showHeader="false"
+                backgroundDesign="List"
+            >
+                <HBox>
+                    <Button
+                        icon="sap-icon://nav-back"
+                        press="backButton"
+                    />
+                    <SearchField
+                        id="InputIdBusqueda"
+                        placeholder="Buscar"
+                        search=".onFilterInvoices"
+                        width="17rem"
+                    />
+                </HBox>
+
+                <Table
+                    id="table"
+                    items="{Hola>/Users}"
+                >
+                    <columns>
+                        <Column
+                            minScreenWidth="Small"
+                            demandPopin="false"
+                        />
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press="onNavToDetails"
+                            vAlign="Middle"
+                        >
+                            <cells>
+                                <ObjectIdentifier
+                                    title="{Hola>LastName}, {Hola>FirstName}"
+                                    text="{Hola>Dni}"
+                                    class="sapUiTinyMargin"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Page>
+        </masterPages>
+    </SplitContainer>
+</mvc:View>

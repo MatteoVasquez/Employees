@@ -1,0 +1,40 @@
+<core:FragmentDefinition
+    controllerName="proyectofinal.controller.ShowEmployee"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog 
+        id="Ascenso"
+        title="Nuevo ascenso"
+        
+        xmlns="sap.m">
+        
+        <VBox>
+            <Label text="Salario:" class="sapUiTinyMargin"/>
+            <Input class="sapUiTinyMarginBegin" width="19rem" value="{ascenso>/Amount}" type="Number" />
+        </VBox>
+
+        <VBox>
+            <Label text="Fecha:" class="sapUiTinyMargin"/>
+            <DatePicker class="sapUiTinyMarginBegin" width="19rem" value="{ascenso>/CreationDate}" />
+        </VBox>
+
+        <VBox>
+            <Label text="Comentario:" class="sapUiTinyMargin"/>
+            <TextArea
+                id="textAreaAscenso"
+                width="19rem"
+                class="sapUiTinyMargin"
+                value="{ascenso>/Comments}" />
+        </VBox>
+
+        <beginButton>
+            <Button text="Aceptar" press=".onOkPress" />
+        </beginButton>
+
+        <endButton>
+            <Button text="Cancelar" press=".onCancelPress" />
+        </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>

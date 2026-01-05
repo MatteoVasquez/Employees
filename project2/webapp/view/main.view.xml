@@ -1,0 +1,26 @@
+<mvc:View
+    controllerName="project2.controller.main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page id="Page" title="title">
+        <content>
+            <mvc:XMLView
+                viewName="project2.view.HelloPanel"
+                type="XML"
+            />
+
+            <core:Fragment
+            id="form01"
+            fragmentName="project2.fragmentos.form01"
+            type="XML"/>
+
+            <mvc:XMLView 
+            viewName="project2.view.InvoicesList"
+            type="XML"
+            ></mvc:XMLView>
+        </content>
+        
+    </Page>
+</mvc:View>

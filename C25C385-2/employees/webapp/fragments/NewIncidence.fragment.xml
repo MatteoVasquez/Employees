@@ -1,0 +1,66 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+        <Panel>
+        
+            <headerToolbar>
+            
+                <Toolbar>
+                
+                    <Title text="Incidence ({form>Index})"/>
+                    <ToolbarSpacer />
+                    <Button 
+                            icon="sap-icon://save"
+                            type="Emphasized"
+                            press="onSavePress"/>
+                    <Button 
+                            icon="sap-icon://delete"
+                            type="Reject"
+                            press="onDeletePress"/>
+                
+                </Toolbar>
+
+            </headerToolbar>
+
+            <content>
+            
+            <HBox>
+            
+                <VBox class="sapUiSmallMarginEnd">
+                
+                    <Text text="{i18n>date}: "></Text>
+                    <DatePicker dateValue="{form>CreationDate}"
+                                change="updateIncidenceCreationDate"></DatePicker>
+                
+                </VBox>
+
+                <VBox class="sapUiSmallMarginEnd">
+                
+                    <Text text="{i18n>reason}: "></Text>
+                    <Input value="{form>Reason}"
+                           change="updateIncidenceReason"></Input>
+                
+                </VBox>
+
+                <VBox class="sapUiSmallMarginEnd">
+                
+                    <Text text="{i18n>type}: "></Text>
+                    <Select
+                            items="{types>/Types}"
+                            forceSelection="false"
+                            width="12rem"
+                            liveChange="updateIncidenceType"
+                            selectedKey="{form>Type}"> 
+                            <core:Item key="{types>keys}" text="{types>text}"></core:Item>
+                    </Select>
+                
+                </VBox>
+            
+            </HBox>
+            
+            </content>
+        
+        </Panel>
+
+</core:FragmentDefinition>

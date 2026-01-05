@@ -1,0 +1,122 @@
+<mvc:XMLView    controllerName="com.logaligroup.employees.controller.Details"
+                xmlns:mvc="sap.ui.core.mvc"
+                xmlns:uxap="sap.uxap"
+                xmlns="sap.m"
+                xmlns:core="sap.ui.core">
+            <uxap:ObjectPageLayout >
+            
+                <uxap:headerTitle>
+                    
+                    <uxap:ObjectPageDynamicHeaderTitle>
+                    
+                        <uxap:expandedHeading>
+
+                            <Title text="{northwind>LastName}, {northwind>FirstName} ({northwind>EmployeeID})"/>
+
+                        </uxap:expandedHeading>    
+
+                        <uxap:snappedHeading>
+
+                            <Title text="{northwind>LastName}, {northwind>FirstName} ({northwind>EmployeeID})"/>
+
+                        </uxap:snappedHeading>
+
+                        <uxap:expandedContent>
+                        <HBox 
+                                alignItems="Center"
+                                justifyContent="SpaceBetween">
+                            <HBox >
+                                <VBox >
+                                    <Label text="{i18n>country}:" class="boldElement"></Label>
+                                    <Text text="{northwind>Country}"></Text>
+                                </VBox>
+                            </HBox>
+                        
+                            <HBox >
+                                <VBox >
+                                    <Label text="{i18n>city}:" class="boldElement"></Label>
+                                    <Text text="{northwind>City}"></Text>
+                                </VBox>
+                            </HBox>
+                        
+                            <HBox >
+                                <VBox >
+                                    <Label text="{i18n>postalCode}:" class="boldElement"></Label>
+                                    <Text text="{northwind>PostalCode}"></Text>
+                                </VBox>
+                            </HBox>
+                        </HBox>
+                        </uxap:expandedContent>
+
+                        <uxap:snappedContent>
+                      
+                        </uxap:snappedContent>
+
+                        <uxap:actions>
+                        
+                        <Button 
+                                text="{i18n>create}"
+                                tooltip="{i18n>create}"
+                                press="onCreatePress"
+                                type="Emphasized"
+                                width="6rem"></Button>
+                        <Button 
+                                icon="sap-icon://decline"
+                                press="onClosePress"
+                                type="Transparent"></Button>
+
+                        </uxap:actions>
+
+
+                    
+                    </uxap:ObjectPageDynamicHeaderTitle>
+                    
+                
+                </uxap:headerTitle>
+
+                <uxap:sections>
+                
+                    <uxap:ObjectPageSection>
+                    
+                        <uxap:subSections>
+                        
+                            <uxap:ObjectPageSubSection 
+                                                        title="{i18n>incidences}">
+                            
+                                <uxap:blocks>
+                                
+                                    <Panel id="tableincidence"></Panel>
+                                
+                                </uxap:blocks>
+                            
+                            </uxap:ObjectPageSubSection>
+
+                        </uxap:subSections>
+                    
+                    </uxap:ObjectPageSection>
+
+                     <uxap:ObjectPageSection>
+                    
+                        <uxap:subSections>
+                        
+                            <uxap:ObjectPageSubSection 
+                                                        title="{i18n>orders}">
+                            
+                                <uxap:blocks>
+                                
+                                    <core:Fragment
+                                                    fragmentName="com.logaligroup.employees.fragments.Orders"/>
+                                
+                                </uxap:blocks>
+                            
+                            </uxap:ObjectPageSubSection>
+
+                        </uxap:subSections>
+                    
+                    </uxap:ObjectPageSection>
+                 
+                </uxap:sections>            
+            
+            </uxap:ObjectPageLayout>
+
+</mvc:XMLView>

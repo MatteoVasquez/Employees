@@ -1,0 +1,416 @@
+<mvc:View
+    controllerName="proyectofinal.controller.NewEmployee"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:tnt="sap.tnt"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:upload="sap.m.upload"
+>
+    <NavContainer id="navContainer">
+        <pages>
+            <f:DynamicPage
+                id="dynamicPage"
+                toggleHeaderOnTitleClick="{/titleClickable}"
+                stickySubheaderProvider="NewEmployeeWizard"
+                class="sapUiNoContentPadding"
+                showFooter="true"
+            >
+                <f:title>
+                    <f:DynamicPageTitle>
+                        <f:heading>
+                            <Title text="{i18n>crearEmpleado}" />
+                        </f:heading>
+                    </f:DynamicPageTitle>
+                </f:title>
+                <!-- DynamicPage Header -->
+                <f:content>
+                    <Wizard
+                        id="NewEmployeeWizard"
+                        showNextButton="true"
+                        class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+                        complete="wizardCompletedHandler"
+                        height="100%"
+                        enableBranching="true"
+                    >
+                        <!-- il primo wizardStep -->
+                        <WizardStep
+                            validated="false"
+                            id="employeeTypeStep"
+                            nextStep="employeeDataStep"
+                            title="{i18n>employeeTypeTitle}"
+                        >
+                            <l:VerticalLayout
+                                class="sapUiContentPadding"
+                                width="100%"
+                            >
+                                <l:content>
+                                    <MessageStrip
+                                        text="{i18n>infoLabel}"
+                                        type="Information"
+                                        showIcon="true"
+                                        class="sapUiMediumMarginBottom"
+                                    />
+                                </l:content>
+                            </l:VerticalLayout>
+
+                            <FlexBox
+                                height="100px"
+                                alignItems="Start"
+                                justifyContent="Center"
+                            >
+                                <Button
+                                    text="{i18n>interno}"
+                                    press="onInterno"
+                                    class="sapUiSmallMarginEnd"
+                                />
+                                <Button
+                                    text="{i18n>autonomo}"
+                                    press="onAutonomo"
+                                    class="sapUiSmallMarginEnd"
+                                />
+                                <Button
+                                    text="{i18n>gerente}"
+                                    press="onGerente"
+                                />
+                            </FlexBox>
+                        </WizardStep>
+                        <!-- il secondo wizardStep -->
+                        <WizardStep
+                            id="employeeDataStep"
+                            activate="additionalInfoValidation"
+                            validated="false"
+                            nextStep="employeeAddictionalDataStep"
+                            title="{i18n>employeeDataTitle}"
+                        >
+                            <l:VerticalLayout
+                                class="sapUiContentPadding"
+                                width="100%"
+                            >
+                                <l:content>
+                                    <MessageStrip
+                                        text="{i18n>dataLabel}"
+                                        type="Information"
+                                        showIcon="true"
+                                        class="sapUiMediumMarginBottom"
+                                    />
+                                </l:content>
+                            </l:VerticalLayout>
+
+                            <form:SimpleForm
+                                editable="true"
+                                layout="ResponsiveGridLayout"
+                            >
+                                <Label
+                                    text="{i18n>nome}"
+                                    required="true"
+                                />
+                                <Input
+                                    id="inputNome"
+                                    value="{/nome}"
+                                    
+                                    valueState="{/inputStateNome}"
+                                    
+                                    liveChange="additionalInfoValidation"
+                                    showValueStateMessage="false"
+                                />
+
+                                <Label
+                                    text="{i18n>cognome}"
+                                    required="true"
+                                />
+                                <Input
+                                    id="inputCognome"
+                                    value="{/cognome}"
+                                    valueState="{/inputStateCognome}"
+                                    
+                                    showValueStateMessage="false"
+                                    liveChange="additionalInfoValidation"
+                                />
+
+                                <Label
+                                    id="labelDNI"
+                                    text="{i18n>documento}"
+                                    required="true"
+                                    visible="{= ${/employeeType} !== '1' }"
+                                />
+                                <Input
+                                    id="inputDocumento"
+                                    value="{/documento}"
+                                    valueState="{/inputStateDocumento}"
+                                    
+                                    liveChange="additionalInfoValidation"
+                                    visible="{= ${/employeeType} !== '1' }"
+                                    showValueStateMessage="false"
+                                />
+
+                                <Label
+                                    text="{i18n>partitaIva}"
+                                    id="labelCIF"
+                                    required="true"
+                                    visible="{= ${/employeeType} === '1' }"
+                                />
+                                <Input
+                                    id="inputPartitaIva"
+                                    value="{/partitaIva}"
+                                    valueState="{/inputStatePartitaIva}"
+                                    
+                                    liveChange="additionalInfoValidation"
+                                    visible="{= ${/employeeType} === '1' }"
+                                    showValueStateMessage="false"
+                                />
+
+                                <Label
+                                    text="{oOtherModel>/sliderLabel}"
+                                    id="labelSlider"
+                                />
+
+                                <Slider
+                                    id="sliderDocumenti"
+                                    value="{oOtherModel>/sliderValue}"
+                                    min="{oOtherModel>/sliderMin}"
+                                    max="{oOtherModel>/sliderMax}"
+                                    width="100%"
+                                    enableTickmarks="true"
+                                    step="{= ${/employeeType} === '0' ? 100 : ${/employeeType} === '1' ? 50 : 200 }"
+                                    showAdvancedTooltip="true"
+                                    class="sapUiMediumMarginBottom"
+                                />
+
+                                <Label
+                                    text="{i18n>dataDiIncorporazione}"
+                                    required="true"
+                                />
+
+                                <DatePicker
+                                    id="datePickerId"
+                                    value="{/date}"
+                                    valueState="{/datePickerState}"
+                                    change="additionalInfoValidation"
+                                    placeholder="d MMM Y"
+                                    showValueStateMessage="false"
+                                />
+                            </form:SimpleForm>
+                        </WizardStep>
+
+                        <!-- il terzo wizardStep -->
+                        <WizardStep
+                            id="employeeAddictionalDataStep"
+                            title="{i18n>employeeAddictionalDataTitle}"
+                        >
+                            <MessageStrip
+                                text="{i18n>datosComplementariosMessageStrip}"
+                                type="Information"
+                                showIcon="true"
+                                class="sapUiMediumMarginBottom"
+                            />
+
+                            <Label text="{i18n>comment}" />
+
+                            <TextArea
+                                id="textAreaWithBinding2"
+                                width="100%"
+                                cols="200"
+                                value="{/commentValue}"
+                            />
+
+                            <upload:UploadSet
+                            
+                                
+                                id="uploadSet"
+                                class="uploadSetCenter"
+                                items="{newEmployeeFiles>/files}"
+                                uploadEnabled="true"
+                                instantUpload="true"
+                                uploadUrl="/sap/opu/odata/sap/ZEMPLOYEES_SRV/Attachments"
+                                beforeUploadStarts="onBeforeUploadStarts"
+                                afterItemRemoved="onRemoveUpload"
+                                uploadCompleted="onUploadCompleted"
+                                maxFileSize="10"
+                                fileSizeExceeded="onFileSizeExceeded"
+                                                                
+                            >
+                                <upload:illustratedMessage>
+                                    <IllustratedMessage
+                                        title="{i18n>uploadSetEmptyTitle}"
+                                        description="{i18n>uploadSetEmptyText}"
+                                        
+                                    />
+                                </upload:illustratedMessage>
+                                <upload:items>
+                                    <upload:UploadSetItem
+                                        
+                                        visibleEdit="false"
+                                        fileName="{newEmployeeFiles>DocName}"
+                                        mediaType="{newEmployeeFiles>MimeType}"
+                                        url="{path:'AttId', 
+                                            formatter:'.getDownloadUrl'}"
+                                        
+                                    >
+                                        <upload:attributes>
+                                            <ObjectAttribute
+                                                text="{newEmployeeFiles>AttId}"
+                                            />
+                                        </upload:attributes>
+                                    </upload:UploadSetItem>
+                                </upload:items>
+                            </upload:UploadSet>
+                        </WizardStep>
+                    </Wizard>
+                </f:content>
+                <!-- DynamicPage Footer -->
+                <f:footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer />
+                        <Button
+                            text="{i18n>newEmployeeCancel}"
+                            class="sapUiSmallMargin"
+                            press="onCancelNewEmployee"
+                        />
+                    </OverflowToolbar>
+                </f:footer>
+            </f:DynamicPage>
+
+            <!-- Review page -->
+
+            <Page
+                id="wizardReviewPage"
+                showHeader="false"
+            >
+                <content>
+                    <form:SimpleForm
+                        title="{i18n>reviewPageTitle1}"
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                    >
+                        <form:content>
+                            <Label text="{i18n>tipo}" />
+                            <Text
+                                id="ProductTypeChosen"
+                                text="{= ${/employeeType} === '0' ? 'Interno' : ${/employeeType} === '1' ? 'Autonomo' : 'Gerente' }"
+                            />
+                            <Link
+                                press="editStepOne"
+                                text="{i18n>edit}"
+                            />
+                        </form:content>
+                    </form:SimpleForm>
+
+                    <form:SimpleForm
+                        title="{i18n>reviewPageTitle2}"
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                    >
+                        <form:content>
+                            <Label text="{i18n>nome}" />
+                            <Text text="{/nome}" />
+                            <Label text="{i18n>cognome}" />
+                            <Text
+                                id="ProductWeightChosen"
+                                text="{/cognome}"
+                            />
+                            <Label
+                                visible="{= ${/employeeType} !== '1' }"
+                                text="{i18n>documento}"
+                                id="dniLabelReview"
+                            />
+                            <Text
+                                visible="{= ${/employeeType} !== '1' }"
+                                id="textDniReview"
+                                text="{/documento}"
+                            />
+
+                            <Label
+                                visible="{= ${/employeeType} === '1' }"
+                                text="{i18n>partitaIva}"
+                                id="labelCifReview"
+                            />
+                            <Text
+                                visible="{= ${/employeeType} === '1' }"
+                                id="textCifReview"
+                                text="{/partitaIva}"
+                            />
+
+                            <Label
+                                width="100%"
+                                wrapping="false"
+                                text="{= ${/employeeType} === '0' ? 'Saldo bruto anual' : ${/employeeType} === '1' ? 'Precio diario' : 'Saldo bruto anual' }"
+                            />
+
+                            <Text
+                                id="ProductDescriptionChosen"
+                                text="{oOtherModel>/sliderValue}"
+                            />
+                            <Label text="{i18n>dataDiIncorporazione}" />
+                            <Text
+                                id="ProductDescriptionChosen2"
+                                text="{/date}"
+                            />
+                            <Link
+                                press="editStepTwo"
+                                text="Edit"
+                            />
+                        </form:content>
+                    </form:SimpleForm>
+
+                    <form:SimpleForm
+                        title="{i18n>reviewPageTitle3}"
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                    >
+                        <form:content>
+                            <Label text="{i18n>comment}" />
+                            <Text text="{/commentValue}" />
+                            <Label text="{i18n>documentos}" />
+
+                            <VBox>
+                                <Text
+                                    text="{= ${newEmployeeFiles>/files}.length } Ficheros"
+                                />
+
+                                <List items="{newEmployeeFiles>/files}">
+                                    <StandardListItem
+                                        title="{newEmployeeFiles>DocName}"
+                                    />
+                                </List>
+                            </VBox>
+
+                            <HBox>
+                                <Text
+                                    id="Size"
+                                    text="{/size}"
+                                />
+                                <Text
+                                    id="Size2"
+                                    class="sapUiTinyMarginBegin"
+                                    text="{/measurement}"
+                                />
+                            </HBox>
+                            <Link
+                                press="editStepThree"
+                                text="{i18n>edit}"
+                            />
+                        </form:content>
+                    </form:SimpleForm>
+                </content>
+                <footer>
+                    <Bar>
+                        <contentRight>
+                            <Button
+                                text="{i18n>guardar}"
+                                press="handleWizardSubmit"
+                            />
+                            <Button
+                                text="{i18n>cancel}"
+                                press="onCancelNewEmployee"
+                            />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </NavContainer>
+</mvc:View>

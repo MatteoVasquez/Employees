@@ -1,0 +1,15 @@
+<mvc:XMLView
+            controllerName="com.logaligroup.employees.controller.Container"
+            xmlns:mvc="sap.ui.core.mvc"
+            xmlns="sap.m"
+            xmlns:f="sap.f">
+
+            <f:FlexibleColumnLayout id="container-fcl"
+                                    layout="{view>/layout}"
+            ></f:FlexibleColumnLayout>
+
+            
+            
+
+
+</mvc:XMLView>

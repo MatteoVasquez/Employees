@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: proyectofinal
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: logaligroupERP
+          url: http://erp13.sap4practice.com:9037
+          client: '001'
+        app:
+          name: ZEMPLOYEES_SRV
+          package: $TMP
+          transport: ''
+        exclude:
+          - /test/

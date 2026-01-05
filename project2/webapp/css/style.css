@@ -1,0 +1,13 @@
+/* Enter your custom styles here */
+
+.boldElements {
+    margin: 7px;
+font-weight: bold;
+
+}
+.productRating {
+    padding: o.75rem
+}
+.productRating .sapMRI {
+    vertical-align: initial;
+}

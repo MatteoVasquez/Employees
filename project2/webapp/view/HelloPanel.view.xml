@@ -1,0 +1,37 @@
+<mvc:View
+    controllerName="project2.controller.HelloPanel"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+
+        <Panel
+            headerText="{i18n>helloPanel}"
+            class="sapUiResponsiveMargin"
+            width="auto"
+        >
+
+            <content>
+               <Button
+                    text="{i18n>showHellDialog}"
+                    press="Dialog"
+                    class="sapUiSmallMarginEnd"
+                />
+
+                <Button
+                    text="{i18n>showHelloButtonText}"
+                    press="onShow"
+                    class="sapUiSmallMarginEnd"
+                />
+                <Input
+                    value="{view>/recipient/name}"
+                    width="60%"
+                    class="sapUiSmallMarginEnd"
+                />
+                <Text
+                    text="{view>/recipient/name}"
+                    class="boldElements"
+                />
+            </content>
+        </Panel>
+    
+</mvc:View>

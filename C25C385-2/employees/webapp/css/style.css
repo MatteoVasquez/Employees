@@ -1,0 +1,9 @@
+.boldElement {
+    font-weight: bold;
+}
+.signature {
+    border: 1px solid black;
+    background: white;
+    width: 300px;
+    height: 150px;
+}

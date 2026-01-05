@@ -1,0 +1,154 @@
+<mvc:View xmlns:core="sap.ui.core"  controllerName="com.logaligroup.employees.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar">
+<f:DynamicPage>
+    <f:title>
+    
+        <f:DynamicPageTitle>
+        
+            <f:heading>
+            
+                <Title text="{i18n>appTitle}"></Title>
+
+            </f:heading>
+
+        </f:DynamicPageTitle>
+    
+    </f:title>
+
+    <f:header>
+    
+        <f:DynamicPageHeader>
+        
+           <fb:FilterBar
+           search="onFilterSearchPress"
+           showClearOnFB="true"
+           clear="onClearPress">
+           
+            <fb:filterGroupItems>
+            
+                <fb:FilterGroupItem
+                                groupName="filters"
+                                name="employee"
+                                label="{i18n>labelEmployee}"
+                                visibleInFilterBar="true">
+                
+                    <fb:control>
+                    
+                        <Input ></Input>
+                    
+                    </fb:control>
+
+                </fb:FilterGroupItem>
+
+                <fb:FilterGroupItem groupName="filters"
+                                    name="contry"
+                                    label="{i18n>country}"
+                                    visibleInFilterBar="true">
+                
+                    <fb:control>
+                    
+                        <ComboBox items="{countries>/Countries}">
+                            <items>
+                            
+                                <core:Item key="{countries>code}" text="{countries>country}"></core:Item>
+                            
+                            </items> 
+                        
+
+                        
+                        </ComboBox>
+                    
+                    </fb:control>
+
+                </fb:FilterGroupItem>
+
+            </fb:filterGroupItems>
+           
+           </fb:FilterBar>
+
+        </f:DynamicPageHeader>
+    
+    </f:header>
+    <f:content>
+
+
+    <Table id="table"
+        items="{northwind>/Employees}"
+        >
+    
+        <columns>
+        
+        
+            <Column minScreenWidth="Small"
+                    demandPopin="false">
+            
+                <Label text="{i18n>ID}"></Label>
+            
+            </Column>
+
+             
+             <Column minScreenWidth="Small"
+                    demandPopin="false">
+            
+                <Label text="{i18n>country}"></Label>
+            
+            </Column>
+
+            <Column minScreenWidth="Small"
+                    demandPopin="false">
+            
+                <Label text="{i18n>city}"></Label>
+            
+            </Column>
+            <Column
+                    minScreenWidth="Small"
+                    demandPopin="false">
+            
+                <Label text="{i18n>postalCode}"></Label>
+            
+             </Column>
+        
+        
+        
+        </columns>
+    
+        <items>
+
+            <ColumnListItem 
+                            type="Navigation"
+                            press="onNavToDetails">
+            
+                <cells>
+                
+                    <ObjectIdentifier title="{northwind>EmployeeID}"
+                                        text="{northwind>LastName}, {northwind>FirstName}"/>
+                        <Text text="{northwind>Country}"/>
+                        <Text text="{northwind>City}"/>
+                        <Text text="{northwind>PostalCode}"/>
+                                       
+
+                                        
+                    
+
+                </cells>
+
+            </ColumnListItem>
+
+        </items>
+    
+    
+    
+    
+    
+    </Table>
+    
+    
+    
+    </f:content>
+
+</f:DynamicPage>
+
+</mvc:View>

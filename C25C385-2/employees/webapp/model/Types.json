@@ -1,0 +1,16 @@
+{
+    "Types": [
+        {
+            "keys":0,
+            "text":"Correct"
+        },
+        {
+            "keys":1,
+            "text":"Pending"
+        },
+        {
+            "keys":2,
+            "text":"Error"
+        }  
+    ]
+}

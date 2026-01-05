@@ -1,0 +1,171 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "com.logaligroup.employees",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.3",
+      "toolsId": "6e183f2f-a3c1-41c6-bc7b-0a18a7b5ad7b"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/v2/northwind/northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YSAPUI5_SRV_01": {
+        "uri": "/sap/opu/odata/sap/YSAPUI5_SRV_01/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YSAPUI5_SRV_01/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.logaligroup.employees.i18n.i18n"
+        }
+      },
+      "types": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Types.json"
+      },
+      "northwind": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "zinvoices": {
+        "dataSource": "YSAPUI5_SRV_01",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch": false,
+          "defaultUpdateMethod":"PUT"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.logaligroup.employees.view",
+        "async": true,
+        "viewPath": "com.logaligroup.employees.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMaster",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMaster"
+          ]
+        },
+        {
+          "name": "RouteDetails",
+          "pattern": "Employee({ID})",
+          "target": [
+            "TargetDetails",
+            "TargetMaster"
+          ]
+        },
+        {
+          "name": "RouteOrderDetails",
+          "pattern": "Employee(ID={key})/Order(ID={key2})",
+          "target":[
+            "TargetMaster",
+            "TargetDetails",
+            "TargetOrderDetails"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetContainer": {
+          "name": "Container"
+        },
+        "TargetMaster": {
+          "parent": "TargetContainer",
+          "controlId": "container-fcl",
+          "controlAggregation": "beginColumnPages",
+          "name": "Master"
+        },
+        "TargetDetails": {
+          "parent": "TargetContainer",
+          "controlId": "container-fcl",
+          "controlAggregation": "midColumnPages",
+          "name": "Details"
+        },
+        "TargetOrderDetails": {
+          "parent": "TargetContainer",
+          "controlId": "container-fcl",
+          "controlAggregation": "endColumnPages",
+          "name":"OrderDetails"
+        }
+      
+      }
+    },
+    "rootView": {
+      "viewName": "com.logaligroup.employees.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

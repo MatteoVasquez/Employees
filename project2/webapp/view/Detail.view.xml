@@ -1,0 +1,28 @@
+<mvc:View
+controllerName="project2.controller.Detail"
+     xmlns="sap.m"
+     xmlns:mvc="sap.ui.core.mvc"
+     xmlns:rating= "project2.control">
+     <Page 
+
+        title="{i18n>detail}"
+        showNavButton="true"
+        navButtonPress="onNavToBack"
+        >
+        <ObjectHeader title="{northwind>Quantity} x {northwind>ProductName}">
+
+           <ObjectAttribute text="{northwind>ShipName}"/>
+           <ObjectAttribute text="{northwind>ShipAddress}"/>
+           <ObjectAttribute text="{northwind>ShipCity}"/>
+           <ObjectAttribute text="{northwind>ShipRegion}"/>
+           <ObjectAttribute text="{northwind>ShipPostalCode}"/>
+           <ObjectAttribute text="{northwind>ShipCountry}"/>
+           <ObjectAttribute text="{northwind>CustomerID}"/>
+           <ObjectAttribute text="{northwind>CustomerName}"/>
+
+         </ObjectHeader>
+     <rating:ProductRating id="ProductRating" 
+                                 class="sapUiSmallMarginBeginEnd"
+                                 change="onRatingChange"/>
+     </Page>
+</mvc:View>

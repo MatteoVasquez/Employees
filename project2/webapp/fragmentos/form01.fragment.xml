@@ -1,0 +1,24 @@
+<core:FragmentDefinition
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+>
+    <Panel
+        headerText="{i18n>paneFrTiltle}"
+        class="sapUiResponsiveMargin"
+        width="50%"
+    >
+        <content>
+            <form:SimpleForm
+                id="simpleForm"
+                editable="true"
+            >
+                <form:content>
+                    <Label text="{i18n>labelname}" />
+                    <Input />
+                </form:content>
+            </form:SimpleForm>
+        </content>
+    </Panel>
+</core:FragmentDefinition>

@@ -1,0 +1,145 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "proyectofinal",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.6",
+      "toolsId": "3b3a7a05-2fe7-4bc7-a96a-ac8aabfeb834"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZEMPLOYEES_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "proyectofinal.i18n.i18n"
+        }
+      },
+      "types": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Types.json"
+      },
+      "Hola": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "proyectofinal.view",
+        "async": true,
+        "viewPath": "proyectofinal.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+         {
+          "name": "RouteNewEmployee",
+          "pattern": "RouteNewEmployee",
+          "target": ["TargetNewEmployee"]
+        },
+        {
+          "name": "RouteShowEmployee",
+          "pattern": "RouteShowEmployee",
+          "target": ["TargetShowEmployee"]
+        }  
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "TargetNewEmployee": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "NewEmployee",
+          "viewName": "NewEmployee"
+        },
+        "TargetShowEmployee": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "ShowEmployee",
+          "viewName": "ShowEmployee"
+        } 
+        
+      }
+    },
+    "rootView": {
+      "viewName": "proyectofinal.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+        
+
+  }
+}
